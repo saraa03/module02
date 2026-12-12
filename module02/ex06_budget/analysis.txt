@@ -1,0 +1,58 @@
+
+1. SPENDING BY CATEGORY
+
+All amounts are in EUR. Income is excluded.
+
+| Category | 3 months ago | 2 months ago | Last month | Total |
+|----------|--------------|--------------|------------|-------|
+| Housing | 2050.00 | 2050.00 | 2050.00 | 6150.00 |
+| Food & household | 780.75 | 950.50 | 863.60 | 2594.85 |
+| Transport | 224.40 | 268.80 | 224.40 | 717.60 |
+| Subscriptions | 120.97 | 120.97 | 153.96 | 395.90 |
+| Insurance | 134.00 | 134.00 | 134.00 | 402.00 |
+| Leisure | 91.00 | 285.00 | 45.00 | 421.00 |
+| Utilities | 95.40 | 102.10 | 88.60 | 286.10 |
+| Moving | 0.00 | 0.00 | 54.90 | 54.90 |
+| TOTAL | 3496.52 | 3911.37 | 3614.46 | 11022.35 |
+
+
+2. ANOMALIES
+
+| Date | Label | Amount (€) | Problem |
+|------|-------|------------|---------|
+| 3 months ago, day 12 | DD STREAMGALAXY | 12.99 | The same charge appears twice on the same day. |
+| 2 months ago, day 14 | CARD HYPERION SUPERMARKET | 132.40 | Two identical transactions appear on the same day. They should be checked against receipts. |
+| 2 months ago, day 12 | DD STREAMGALAXY | 12.99 | The same subscription charge appears twice on the same day. |
+| Last month, day 12 | DD STREAMGALAXY | 15.99 and 12.99 | Two charges appear on the same day, and one differs from the usual 12.99 amount. |
+| Last month, day 14 | DD GALACTIC PRIME MONTHLY SUBSCRIPTION | 29.99 | A new subscription appears only in the last month's statement. Check whether it was authorised and is still needed. |
+
+
+3. SAVINGS
+
+| Saving | Calculation | Gain over a year (€) |
+|--------|-------------|----------------------|
+| Cancel the duplicate StreamGalaxy subscription | 12.99 × 12 | 155.88 |
+| Cancel Zaphod Fitness Club after leaving Light City | 45 × 12 | 540.00 |
+| Cancel the Light City parking subscription | 60 × 12 | 720.00 |
+
+Total potential annual savings: 1,415.88 EUR.
+
+These savings are estimates. The duplicate charges should first be confirmed and disputed with the providers or bank.
+
+
+4. MONTHLY BUDGET ON MAGRATHEA
+
+| Item | Monthly amount (€) | Comment |
+|------|--------------------|---------|
+| Rent | 1650.00 | New rent including charges |
+| Food & household | 864.95 | Average of the last three months |
+| Transport | 83.20 | Estimated fuel cost; old Light City passes and parking excluded |
+| Subscriptions | 107.98 | Estimated recurring subscriptions after removing the duplicate |
+| Insurance | 134.00 | Average of the last three months |
+| Leisure | 95.33 | Estimated after removing the Light City fitness membership |
+| Utilities | 95.37 | Average of the last three months |
+| TOTAL | 3030.83 | Estimated monthly budget |
+
+The estimated monthly budget on Magrathea is 3,030.83 EUR.
+
+This forecast assumes that the Light City parking, transport pass and fitness membership are cancelled. Actual costs may change after the move.

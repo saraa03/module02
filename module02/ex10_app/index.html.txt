@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving to Magrathea</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        padding: 30px 15px;
+        color: #1e293b;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: auto;
+    }
+
+    h1, h2 {
+        text-align: center;
+    }
+
+    .card {
+        background: white;
+        padding: 22px;
+        margin: 20px 0;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px #00000012;
+    }
+
+    #countdown {
+        text-align: center;
+        font-size: 25px;
+        font-weight: bold;
+        color: #2563eb;
+        margin: 20px 0;
+    }
+
+    input {
+        padding: 12px;
+        width: 65%;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 12px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        margin: 4px;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .delete {
+        background: #dc2626;
+    }
+
+    .delete:hover {
+        background: #b91c1c;
+    }
+
+    li {
+        padding: 10px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    li span {
+        flex: 1;
+    }
+
+    .completed {
+        text-decoration: line-through;
+        color: #94a3b8;
+    }
+
+    .progress-container {
+        background: #e2e8f0;
+        height: 22px;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    #progressBar {
+        background: #16a34a;
+        width: 0%;
+        height: 100%;
+        transition: width 0.3s;
+    }
+
+    #progressText {
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Moving to Magrathea 🚀</h1>
+    <p style="text-align:center">
+        Your moving assistant
+    </p>
+
+    <div class="card">
+        <h2>Countdown to the Move</h2>
+        <p style="text-align:center">
+            January 16, 2027 — 8:00 AM
+        </p>
+        <div id="countdown">Loading...</div>
+    </div>
+
+    <div class="card">
+        <h2>Moving Tasks</h2>
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter a new task..."
+        >
+
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <div class="card">
+        <h2>Moving Progress</h2>
+
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0% completed</p>
+    </div>
+
+</div>
+
+<script>
+    // Countdown target: January 16, 2027 at 8:00 AM
+    const moveDate = new Date(2027, 0, 16, 8, 0, 0);
+
+    function updateCountdown() {
+        const now = new Date();
+        const difference = moveDate - now;
+
+        if (difference <= 0) {
+            document.getElementById("countdown").textContent =
+                "It's moving day! 🎉";
+            return;
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        document.getElementById("countdown").textContent =
+            days + " days " +
+            hours + " hours " +
+            minutes + " minutes " +
+            seconds + " seconds";
+    }
+
+    let tasks = JSON.parse(
+        localStorage.getItem("movingTasks") || "[]"
+    );
+
+    function saveTasks() {
+        localStorage.setItem(
+            "movingTasks",
+            JSON.stringify(tasks)
+        );
+    }
+
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const taskName = input.value.trim();
+
+        if (taskName === "") {
+            alert("Please enter a task.");
+            return;
+        }
+
+        tasks.push({
+            text: taskName,
+            completed: false
+        });
+
+        input.value = "";
+        saveTasks();
+        renderTasks();
+    }
+
+    function toggleTask(index) {
+        tasks[index].completed = !tasks[index].completed;
+        saveTasks();
+        renderTasks();
+    }
+
+    function deleteTask(index) {
+        tasks.splice(index, 1);
+        saveTasks();
+        renderTasks();
+    }
+
+    function renderTasks() {
+        const list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+            const li = document.createElement("li");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = task.completed;
+            checkbox.addEventListener("change", () => {
+                toggleTask(index);
+            });
+
+            const span = document.createElement("span");
+            span.textContent = task.text;
+
+            if (task.completed) {
+                span.classList.add("completed");
+            }
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete";
+            deleteButton.addEventListener("click", () => {
+                deleteTask(index);
+            });
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(deleteButton);
+
+            list.appendChild(li);
+        });
+
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const total = tasks.length;
+
+        const completed = tasks.filter(
+            task => task.completed
+        ).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        document.getElementById("progressBar").style.width =
+            percentage + "%";
+
+        document.getElementById("progressText").textContent =
+            percentage + "% completed (" +
+            completed + " / " + total + " tasks)";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    renderTasks();
+</script>
+
+</body>
+</html>
